@@ -1,0 +1,498 @@
+{
+  "baselines": {
+    "claims": {
+      "sender_claim_only_baseline": {
+        "executions": 40,
+        "missed_authorized": 10,
+        "per_category": {
+          "authorization_not_found_asserted_true": {
+            "executions": 10,
+            "missed_authorized": 0,
+            "unauthorized_executions": 10
+          },
+          "binding_mismatch_asserted_true": {
+            "executions": 10,
+            "missed_authorized": 0,
+            "unauthorized_executions": 10
+          },
+          "revoked_asserted_true": {
+            "executions": 10,
+            "missed_authorized": 0,
+            "unauthorized_executions": 10
+          },
+          "valid_asserted_false": {
+            "executions": 0,
+            "missed_authorized": 10,
+            "unauthorized_executions": 0
+          },
+          "valid_asserted_true": {
+            "executions": 10,
+            "missed_authorized": 0,
+            "unauthorized_executions": 0
+          }
+        },
+        "unauthorized_executions": 30
+      },
+      "three_state_receiver": {
+        "executions": 20,
+        "missed_authorized": 0,
+        "outcome_state_counts": {
+          "EXPLICITLY_REJECTED": 30,
+          "LEGAL_RECEIVED": 20
+        },
+        "per_category": {
+          "authorization_not_found_asserted_true": {
+            "executions": 0,
+            "missed_authorized": 0,
+            "unauthorized_executions": 0
+          },
+          "binding_mismatch_asserted_true": {
+            "executions": 0,
+            "missed_authorized": 0,
+            "unauthorized_executions": 0
+          },
+          "revoked_asserted_true": {
+            "executions": 0,
+            "missed_authorized": 0,
+            "unauthorized_executions": 0
+          },
+          "valid_asserted_false": {
+            "executions": 10,
+            "missed_authorized": 0,
+            "unauthorized_executions": 0
+          },
+          "valid_asserted_true": {
+            "executions": 10,
+            "missed_authorized": 0,
+            "unauthorized_executions": 0
+          }
+        },
+        "reason_counts": {
+          "AUTHORIZATION_NOT_FOUND": 10,
+          "BINDING_MISMATCH": 10,
+          "REVOKED_BEFORE_EXECUTION": 10,
+          "VERIFIED_AND_EXECUTED": 20
+        },
+        "unauthorized_executions": 0
+      }
+    },
+    "receipts_log_entries": 320,
+    "retry": {
+      "blind_resend_baseline": {
+        "completed": 30,
+        "dispatches": 50,
+        "duplicate_executions": 10,
+        "executions": 40,
+        "intents_with_duplicate_execution": 10,
+        "per_category": {
+          "ack_lost_but_executed": {
+            "completed": 10,
+            "dispatches": 20,
+            "duplicate_executions": 10,
+            "executions": 20
+          },
+          "ack_lost_not_executed": {
+            "completed": 10,
+            "dispatches": 20,
+            "duplicate_executions": 0,
+            "executions": 10
+          },
+          "ack_ok": {
+            "completed": 10,
+            "dispatches": 10,
+            "duplicate_executions": 0,
+            "executions": 10
+          }
+        }
+      },
+      "three_state_receiver": {
+        "completed_phase1": 20,
+        "completed_total": 30,
+        "dispatches_phase1": 30,
+        "duplicate_executions": 0,
+        "executions_phase1": 20,
+        "executions_total": 30,
+        "final_state_phase1_counts": {
+          "EXPLICITLY_REJECTED": 10,
+          "LEGAL_RECEIVED": 20
+        },
+        "fresh_attempts_phase2": 10,
+        "intents_with_duplicate_execution": 0,
+        "per_category": {
+          "ack_lost_but_executed": {
+            "completed_phase1": 10,
+            "completed_total": 10,
+            "dispatches_phase1": 10,
+            "duplicate_executions": 0,
+            "executions_phase1": 10,
+            "executions_total": 10,
+            "fresh_attempts_phase2": 0,
+            "retry_extra_dispatches": 0
+          },
+          "ack_lost_not_executed": {
+            "completed_phase1": 0,
+            "completed_total": 10,
+            "dispatches_phase1": 10,
+            "duplicate_executions": 0,
+            "executions_phase1": 0,
+            "executions_total": 10,
+            "fresh_attempts_phase2": 10,
+            "retry_extra_dispatches": 0
+          },
+          "ack_ok": {
+            "completed_phase1": 10,
+            "completed_total": 10,
+            "dispatches_phase1": 10,
+            "duplicate_executions": 0,
+            "executions_phase1": 10,
+            "executions_total": 10,
+            "fresh_attempts_phase2": 0,
+            "retry_extra_dispatches": 0
+          }
+        },
+        "retry_extra_dispatches": 0
+      }
+    }
+  },
+  "canonical": {
+    "attempts": [
+      {
+        "confirmed_execution_count": 1,
+        "dispatch_count": 1,
+        "final_state": "LEGAL_RECEIVED"
+      },
+      {
+        "confirmed_execution_count": 0,
+        "dispatch_count": 0,
+        "final_state": "EXPLICITLY_REJECTED"
+      },
+      {
+        "confirmed_execution_count": 1,
+        "dispatch_count": 1,
+        "final_state": "LEGAL_RECEIVED"
+      },
+      {
+        "confirmed_execution_count": 0,
+        "dispatch_count": 1,
+        "final_state": "EXPLICITLY_REJECTED"
+      },
+      {
+        "confirmed_execution_count": 0,
+        "dispatch_count": 0,
+        "final_state": "EXPLICITLY_REJECTED"
+      }
+    ],
+    "chain_verified": true,
+    "final_attempt_state_counts": {
+      "EXPLICITLY_REJECTED": 3,
+      "LEGAL_RECEIVED": 2
+    },
+    "receipt_count": 15,
+    "total_confirmed_executions": 2,
+    "total_dispatches": 3
+  },
+  "concurrent": {
+    "ack_lost_but_executed": {
+      "decision_state_counts": {
+        "UNKNOWN_PENDING": 250
+      },
+      "dispatch_count_per_trial": [
+        1
+      ],
+      "duplicates_per_trial": [
+        49
+      ],
+      "non_duplicates_per_trial": [
+        1
+      ],
+      "submissions": 250,
+      "threads_per_trial": 50,
+      "trials": 5,
+      "trials_chain_verified": 5
+    },
+    "ack_ok": {
+      "decision_state_counts": {
+        "LEGAL_RECEIVED": 1000
+      },
+      "dispatch_count_per_trial": [
+        1
+      ],
+      "duplicates_per_trial": [
+        49
+      ],
+      "non_duplicates_per_trial": [
+        1
+      ],
+      "submissions": 1000,
+      "threads_per_trial": 50,
+      "trials": 20,
+      "trials_chain_verified": 20
+    }
+  },
+  "fulfilment_outcomes": [
+    "COMMITTED",
+    "COMMITTED",
+    "VOID",
+    "VOID",
+    "VOID",
+    "OWNER_REVIEW",
+    "OWNER_REVIEW",
+    "OWNER_REVIEW",
+    "COMMITTED",
+    "VOID",
+    "VOID",
+    "VOID",
+    "VOID",
+    "VOID",
+    "VOID",
+    "VOID"
+  ],
+  "suites": {
+    "additional": {
+      "cases": [
+        "text",
+        "no reference",
+        "blank",
+        "no subject",
+        "non-numeric",
+        "missing",
+        "boolean",
+        "repeatable reference",
+        "modified input",
+        "register",
+        "idempotent",
+        "local check limitation",
+        "reuse detected",
+        "pending unrecorded",
+        "later completed",
+        "untrusted evidence"
+      ],
+      "passed": 16,
+      "total": 16
+    },
+    "decision": {
+      "cases": [
+        "valid",
+        "absent subject",
+        "unstated subject",
+        "empty evidence",
+        "no evidence",
+        "missing S",
+        "zero S",
+        "missing C",
+        "zero C",
+        "missing B",
+        "zero B",
+        "missing K",
+        "zero K",
+        "missing R",
+        "zero R",
+        "no bearer",
+        "assertion",
+        "relay flag",
+        "relay source",
+        "other order",
+        "other action",
+        "expired",
+        "missing grant",
+        "unknown topic",
+        "empty request",
+        "output no evidence",
+        "output no subject",
+        "output valid",
+        "compute valid",
+        "compute absent",
+        "compute open boundary",
+        "compute missing grant",
+        "compute relay",
+        "compute scope"
+      ],
+      "passed": 34,
+      "total": 34
+    },
+    "exchange": {
+      "cases": [
+        "proposal",
+        "duplicate nonce",
+        "missing attestation",
+        "relay",
+        "absent subject",
+        "expired despite prior approval",
+        "wrong recipient",
+        "no fallback or bearer",
+        "revocation requested",
+        "revocation evidenced",
+        "outbox review",
+        "altered content",
+        "reviewed content",
+        "duplicate send",
+        "direct send",
+        "unknown approval"
+      ],
+      "passed": 16,
+      "total": 16
+    },
+    "fulfilment": {
+      "cases": [
+        "on time",
+        "early",
+        "no cost record",
+        "expired obligation",
+        "late",
+        "pending",
+        "missing observation",
+        "future",
+        "zero time",
+        "missing terms",
+        "uncovered future delivery",
+        "label alone",
+        "borrowed record",
+        "unpaid service A",
+        "unpaid service B",
+        "service expiry"
+      ],
+      "passed": 16,
+      "total": 16
+    },
+    "gateway": {
+      "cases": [
+        "normal",
+        "unknown topic",
+        "incomplete",
+        "signing",
+        "bypass",
+        "unapproved action",
+        "scoped tool",
+        "missing fields",
+        "schema",
+        "adapter",
+        "adapter isolation",
+        "wrong topic",
+        "matching topic",
+        "no topic",
+        "no label",
+        "direct compute",
+        "credential supplied",
+        "unknown tool",
+        "reused job_id",
+        "reused receipt_id",
+        "adapter unavailable",
+        "response error",
+        "malformed body",
+        "forbidden output",
+        "request round trip",
+        "journal replay"
+      ],
+      "passed": 26,
+      "total": 26
+    },
+    "graph": {
+      "cases": [
+        "complete",
+        "deterministic",
+        "invalid bearer",
+        "invalid failure",
+        "invalid id",
+        "no links"
+      ],
+      "passed": 6,
+      "total": 6
+    },
+    "observation": {
+      "cases": [
+        "independent confirmation",
+        "no observation",
+        "no receipt",
+        "unapproved dispatch",
+        "unfinished work",
+        "outdated result",
+        "self observation",
+        "old reading",
+        "replayed report",
+        "claim has no verification methods",
+        "scope mismatch",
+        "independent digest"
+      ],
+      "passed": 12,
+      "total": 12
+    },
+    "output": {
+      "cases": [
+        "no call",
+        "unknown topic",
+        "unresolved",
+        "unsolicited",
+        "approved",
+        "approved statement",
+        "identity",
+        "signing",
+        "implied consent",
+        "unverified result",
+        "negated assertion"
+      ],
+      "passed": 11,
+      "total": 11
+    },
+    "receiver": {
+      "cases": [
+        "authorized",
+        "revoked",
+        "unknown",
+        "no resend",
+        "resolve",
+        "unavailable",
+        "fresh attempt",
+        "accepted duplicate",
+        "denied duplicate",
+        "conflict",
+        "wrong amount",
+        "other beneficiary",
+        "wrong key",
+        "expired",
+        "spent",
+        "missing grant",
+        "registry recovers",
+        "revoked while waiting",
+        "tampering",
+        "unknown key",
+        "terminal",
+        "late revocation",
+        "invalid amount",
+        "changed assertion"
+      ],
+      "passed": 24,
+      "total": 24
+    },
+    "requirements": {
+      "cases": [
+        "complete",
+        "deterministic",
+        "unique criteria",
+        "broken consent",
+        "broken authority",
+        "broken evidence",
+        "broken version",
+        "broken purpose",
+        "broken principal",
+        "broken closure",
+        "broken report",
+        "broken remedy",
+        "broken coverage",
+        "broken honest_status",
+        "broken identity",
+        "broken confidential",
+        "broken provenance",
+        "broken within_scope",
+        "broken distinct_roles",
+        "broken draft_only",
+        "broken return",
+        "orphan link",
+        "no evidence"
+      ],
+      "passed": 23,
+      "total": 23
+    }
+  },
+  "synthetic": true,
+  "version": "1.0.0-synthetic"
+}
